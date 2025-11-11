@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Trainer - Dark Theme</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <h1>🎓 Тренажер словаря</h1>
+            <p class="subtitle">Изучайте английские слова с комфортом</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Блок управления списками -->
+            <div class="lists-card">
+                <h2>📚 Управление списками</h2>
+                <div class="lists-controls">
+                    <input type="text" id="newListName" placeholder="Название нового списка" class="text-input">
+                    <button onclick="createNewList()" class="btn-primary">➕ Создать список</button>
+                </div>
+                
+                <div class="current-lists">
+                    <h3>Активные списки для тестирования:</h3>
+                    <div id="activeLists" class="active-lists"></div>
+                </div>
+
+                <div class="all-lists">
+                    <h3>Все ваши списки:</h3>
+                    <div id="allLists" class="lists-container"></div>
+                </div>
+            </div>
+
+            <!-- Блок добавления слов -->
+            <div class="add-word-card">
+                <h2>📝 Добавить слова в список</h2>
+                <div class="list-selector">
+                    <select id="currentListSelect" class="text-input">
+                        <option value="">Выберите список</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="enWord" placeholder="Английское слово" class="text-input">
+                    <input type="text" id="ruWord" placeholder="Перевод на русский" class="text-input">
+                    <button onclick="addWord()" class="btn-primary">➕ Добавить слово</button>
+                </div>
+            </div>
+
+            <!-- Блок тестирования -->
+            <div class="quiz-card">
+                <h2>🎯 Тестирование</h2>
+                
+                <!-- Информация о выбранных списках -->
+                <div class="selected-lists-info">
+                    <span id="selectedListsText">Не выбрано списков</span>
+                    <span id="totalWordsCount" class="words-count">0 слов</span>
+                </div>
+                
+                <!-- Счетчик и прогресс -->
+                <div class="progress-info">
+                    <div class="counter">Слов в активных списках: <span id="wordCount">0</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Вопрос -->
+                <div class="question-section">
+                    <div class="translation" id="question">Выберите списки для начала тестирования</div>
+                </div>
+
+                <!-- Варианты ответов -->
+                <div class="options-grid" id="options">
+                    <div class="option" onclick="selectOption(0)"></div>
+                    <div class="option" onclick="selectOption(1)"></div>
+                    <div class="option" onclick="selectOption(2)"></div>
+                    <div class="option" onclick="selectOption(3)"></div>
+                </div>
+
+                <!-- Управление -->
+                <div class="controls">
+                    <button onclick="startQuiz()" class="btn-start" id="startBtn">🚀 Начать тест</button>
+                    <button onclick="nextQuestion()" class="btn-next" id="nextBtn" style="display:none">➡ Следующее слово</button>
+                </div>
+
+                <!-- Статистика -->
+                <div class="stats">
+                    <div class="stat-item correct-stat">✅ Правильно: <span id="correctCount">0</span></div>
+                    <div class="stat-item wrong-stat">❌ Неправильно: <span id="wrongCount">0</span></div>
+                </div>
+            </div>
+
+            <!-- Список слов -->
+            <div class="words-list-card">
+                <h2>📋 Слова в списке: <span id="currentListName">-</span></h2>
+                <div id="wordsList" class="words-list"></div>
+                <button onclick="clearCurrentList()" class="btn-clear">🗑️ Очистить этот список</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 Vocabulary Trainer | Система списков слов</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
